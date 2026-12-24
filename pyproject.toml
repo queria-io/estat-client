@@ -1,0 +1,25 @@
+[project]
+name = "opendata-estat"
+version = "0.1.0"
+description = "Read e-Stat, the portal of official statistics of Japan"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "flo8s" }]
+dependencies = []
+
+[project.optional-dependencies]
+arrow = ["pyarrow>=17"]
+
+[project.urls]
+Repository = "https://github.com/queria-io/opendata-estat"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opendata_estat"]
+
+[dependency-groups]
+dev = ["pyarrow>=17", "pytest>=9.0.2"]
