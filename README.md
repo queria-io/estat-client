@@ -2,6 +2,10 @@
 
 Read [e-Stat](https://www.e-stat.go.jp/), the portal of official statistics of Japan, in Python: statistical tables and downloadable files. Functions return iterators or files, so the results go into DuckDB, dlt, pandas or anything else.
 
+```bash
+pip install "estat-client[arrow]"
+```
+
 Python 3.11 or later. No dependencies; `to_arrow` needs pyarrow (`estat-client[arrow]`).
 
 Requests need an [application ID](https://www.e-stat.go.jp/api/), which is free. This is not an official e-Stat product.
@@ -52,6 +56,10 @@ export SSL_CERT_FILE="$(uv run --with certifi python -m certifi)"
 uv sync
 uv run pytest
 ```
+
+## Release
+
+Raise `version` in `pyproject.toml` with `uv version <version>`, merge it, then publish a GitHub release with that version as the tag (`v0.1.0`). GitHub Actions uploads it to PyPI.
 
 ## License
 
