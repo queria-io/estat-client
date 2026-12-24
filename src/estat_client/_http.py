@@ -13,7 +13,7 @@ from typing import TypeVar
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-logger = logging.getLogger("opendata_estat")
+logger = logging.getLogger("estat_client")
 
 T = TypeVar("T")
 

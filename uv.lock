@@ -21,7 +21,7 @@ wheels = [
 ]
 
 [[package]]
-name = "opendata-estat"
+name = "estat-client"
 version = "0.1.0"
 source = { editable = "." }
 

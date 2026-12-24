@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
-from opendata_estat import _http as fetch
+from estat_client import _http as fetch
 
 FAST = {"backoff": 0, "timeout": 5}
 
@@ -111,7 +111,7 @@ class FetchTest(unittest.TestCase):
 
     def test_retries_extra_status_and_hides_url_behind_label(self):
         url = self.route("/window?key=secret", _fail_then([404], b"ok"))
-        with self.assertLogs("opendata_estat", "WARNING") as logs:
+        with self.assertLogs("estat_client", "WARNING") as logs:
             self.assertEqual(fetch.fetch(url, retry_status=(404,), label="window", **FAST), b"ok")
         self.assertNotIn("secret", logs.output[0])
 
@@ -123,7 +123,7 @@ class FetchTest(unittest.TestCase):
 
     def test_retries_connection_refused(self):
         # Nothing listens on this port.
-        with self.assertLogs("opendata_estat", "WARNING") as logs, self.assertRaises(OSError):
+        with self.assertLogs("estat_client", "WARNING") as logs, self.assertRaises(OSError):
             fetch.fetch("http://127.0.0.1:9/", retries=2, **FAST)
         self.assertEqual(len(logs.records), 2)
 

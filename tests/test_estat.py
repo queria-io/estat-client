@@ -5,8 +5,8 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-import opendata_estat as estat
-from opendata_estat import _http as http
+import estat_client as estat
+from estat_client import _http as http
 
 
 def serve(*bodies):

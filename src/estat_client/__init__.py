@@ -25,13 +25,13 @@ from typing import TYPE_CHECKING
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 
-from opendata_estat import _http as http
+from estat_client import _http as http
 
 if TYPE_CHECKING:
     import pyarrow as pa
 
 BASE_URL = "https://api.e-stat.go.jp/rest/3.0/app/json"
-USER_AGENT = "opendata-estat"
+USER_AGENT = "estat-client"
 
 _OK, _NO_DATA, _PARTIAL = 0, 1, 2
 

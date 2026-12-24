@@ -1,15 +1,15 @@
-# opendata-estat
+# estat-client
 
 Read [e-Stat](https://www.e-stat.go.jp/), the portal of official statistics of Japan, in Python: statistical tables and downloadable files. Functions return iterators or files, so the results go into DuckDB, dlt, pandas or anything else.
 
-Python 3.11 or later. No dependencies; `to_arrow` needs pyarrow (`opendata-estat[arrow]`).
+Python 3.11 or later. No dependencies; `to_arrow` needs pyarrow (`estat-client[arrow]`).
 
-Requests need an [application ID](https://www.e-stat.go.jp/api/), which is free.
+Requests need an [application ID](https://www.e-stat.go.jp/api/), which is free. This is not an official e-Stat product.
 
 ## Statistical tables
 
 ```python
-import opendata_estat as estat
+import estat_client as estat
 
 for table in estat.stats_list(app_id, statsCode="00200521"):
     print(table["@id"], table["UPDATED_DATE"])
