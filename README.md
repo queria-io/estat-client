@@ -59,7 +59,7 @@ uv run pytest
 
 ## Release
 
-Raise `version` in `pyproject.toml` with `uv version <version>`, merge it, then publish a GitHub release with that version as the tag (`v0.1.0`). GitHub Actions uploads it to PyPI.
+Raise `version` in `pyproject.toml` with `uv version <version>` in the pull request. Merging it uploads that version to PyPI and creates the GitHub release. A merge that keeps the version releases nothing.
 
 ## License
 
