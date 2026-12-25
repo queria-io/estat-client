@@ -1,32 +1,47 @@
 name: Release
 
-# Publish a GitHub release to PyPI. The tag is the version in pyproject.toml, with or without "v".
+# Release the version in pyproject.toml when it reaches main without a v<version> tag.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency: release
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
-      - name: Check that the tag is the package version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: test "${TAG#v}" = "$(uv version --short)"
-      - run: uv run --locked pytest -q
-      - run: uv build
-      - uses: actions/upload-artifact@v4
+      - name: Find an unreleased version
+        id: version
+        run: |
+          tag="v$(uv version --short)"
+          status=0
+          git ls-remote --exit-code --tags origin "refs/tags/$tag" || status=$?
+          case "$status" in
+            0) echo "$tag is already released" ;;
+            2) echo "tag=$tag" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+      - if: steps.version.outputs.tag
+        run: uv run --locked pytest -q
+      - if: steps.version.outputs.tag
+        run: uv build
+      - if: steps.version.outputs.tag
+        uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
 
   publish:
     needs: build
+    if: needs.build.outputs.tag
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -37,4 +52,16 @@ jobs:
         with:
           name: dist
           path: dist/
-      - run: uv publish --trusted-publishing always
+      # Files already on PyPI are skipped, so a failed run can be run again.
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/
+
+  github-release:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
