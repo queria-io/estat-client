@@ -117,9 +117,11 @@ def fetch_file(
     The record holds url, sha256, bytes, media_type, retrieved_at (UTC), etag
     and last_modified. Pass the last record as ``previous`` to send a
     conditional GET: on 304, ``previous``
-    is returned and nothing is downloaded.
+    is returned and nothing is downloaded. The folder of ``path`` is created
+    when missing.
     """
     conditions = _conditions(previous, path)
+    path.parent.mkdir(parents=True, exist_ok=True)
 
     def save(response) -> dict:
         size, sha256 = _save(response, path, chunk_size)

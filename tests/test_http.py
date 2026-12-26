@@ -169,6 +169,14 @@ class FetchFileTest(unittest.TestCase):
         self.assertIs(second, first)
         self.assertEqual(self.server.hits["/b.csv"], 2)
 
+    def test_creates_the_folder(self):
+        url = self.route("/d.csv", _conditional(b"z\n", '"v1"'))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "data" / "2026" / "d.csv"
+            fetch.fetch_file(url, path, **FAST)
+            self.assertEqual(path.read_bytes(), b"z\n")
+        self.assertEqual(self.server.hits["/d.csv"], 1)
+
     def test_downloads_when_file_is_missing(self):
         url = self.route("/c.csv", _conditional(b"y\n", '"v1"'))
         with tempfile.TemporaryDirectory() as tmp:
